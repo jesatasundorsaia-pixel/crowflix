@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090914">
+  <meta name="description" content="CrowFlix — discover your next gaming obsession.">
+  <title>CrowFlix — Enter the Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>CROW<span class="neon">FLIX</span></span></a>
+    <nav class="main-nav"><a class="active" href="#discover">Discover</a><a href="#library">Game Library</a><a href="#about">About</a></nav>
+    <div class="header-actions"><button class="btn btn-ghost" id="loginOpen">Log in</button><button class="btn btn-primary" id="signupOpen">Join now <span>↗</span></button><button class="user-chip hidden" id="userChip"></button></div>
+  </header>
+
+  <main>
+    <section class="hero" id="discover">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> YOUR NEXT LEVEL STARTS HERE</div>
+        <h1>PLAY BEYOND<br>THE <span class="gradient-text">LIMITS.</span></h1>
+        <p class="hero-sub">Discover legendary worlds. Find your next obsession.<br>Welcome to the next generation of gaming.</p>
+        <div class="hero-buttons"><a class="btn btn-primary btn-large" href="#library">Explore games <span>→</span></a><button class="btn btn-outline btn-large" id="heroSignup">Create account</button></div>
+        <div class="hero-stats"><div><strong>06<span>+</span></strong><small>FEATURED GAMES</small></div><i></i><div><strong>∞</strong><small>HOURS OF FUN</small></div><i></i><div><strong>01</strong><small>DESTINATION</small></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-image-wrap"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=90" alt="Gaming setup with glowing lights"></div>
+        <div class="floating-card card-top"><span class="mini-icon">✦</span><div><b>LEVEL UP</b><small>Find your next adventure</small></div></div>
+        <div class="floating-card card-bottom"><span class="live-dot"></span><div><b>THE ARENA IS OPEN</b><small>Ready when you are</small></div></div>
+        <div class="crosshair">＋</div>
+      </div>
+    </section>
+
+    <section class="library-section" id="library">
+      <div class="section-heading"><div><div class="eyebrow">HANDPICKED FOR YOU</div><h2>EXPLORE THE <span class="gradient-text">LIBRARY</span></h2></div><div class="game-count" id="gameCount">LOADING GAMES...</div></div>
+      <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search games, genres..." autocomplete="off"><kbd>⌘ K</kbd></label><div class="filter-label">DISCOVER YOUR NEXT WORLD <span>✧</span></div></div>
+      <div class="category-filters" id="categoryFilters"><button class="category-chip selected" data-category="all">ALL GAMES</button><button class="category-chip" data-category="saved">♥ SAVED</button></div>
+      <div class="game-grid" id="gameGrid"><div class="loading">Loading the arena<span>...</span></div></div>
+      <div class="empty-state hidden" id="emptyState"><div>⌕</div><h3>NO GAMES FOUND</h3><p>Try another title or genre.</p></div>
+    </section>
+
+    <section class="cta-panel" id="about"><div class="cta-glow"></div><div class="eyebrow">JOIN THE COMMUNITY</div><h2>YOUR STORY. <span class="gradient-text">YOUR GAME.</span></h2><p>Make your move. Create your CrowFlix account and keep your gaming world close.</p><button class="btn btn-primary btn-large" id="ctaSignup">Get started <span>→</span></button></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">C</span><span>CROW<span class="neon">FLIX</span></span></a><span>© <span id="year"></span> CROWFLIX. BUILT FOR PLAYERS.</span><a href="#discover">BACK TO TOP ↑</a></footer>
+
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-brand">C<span>F</span></div><div class="eyebrow">WELCOME TO THE ARENA</div><h2 id="modalTitle">CREATE YOUR ACCOUNT</h2>
+      <div class="auth-tabs"><button class="selected" data-mode="signup">Sign up</button><button data-mode="login">Log in</button></div>
+      <form id="authForm">
+        <label id="nameField">GAMER TAG<input name="name" placeholder="Your name" minlength="2" maxlength="60" required></label>
+        <label>EMAIL ADDRESS<input name="email" type="email" placeholder="you@example.com" required></label>
+        <label>PASSWORD<input name="password" type="password" placeholder="At least 8 characters" minlength="8" maxlength="72" required></label>
+        <p class="form-message" id="authMessage" role="status"></p>
+        <button class="btn btn-primary submit-btn" type="submit" id="authSubmit">Create account <span>→</span></button>
+      </form>
+      <p class="fine-print">By continuing, you agree to play fair and keep your account secure.</p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="gameModalTitle">
+    <div class="modal game-detail-modal"><button class="modal-close" id="gameModalClose" aria-label="Close">×</button><img id="detailImage" class="detail-image" alt=""><div class="eyebrow" id="detailCategory"></div><h2 id="gameModalTitle"></h2><p id="detailDescription"></p><a class="btn btn-primary submit-btn" id="detailLink" target="_blank" rel="noopener noreferrer">Visit official game page ↗</a></div>
+  </div>
+
+  <div class="admin-panel hidden" id="adminPanel">
+    <div class="admin-top"><div><div class="eyebrow">CONTROL ROOM</div><h2>ADMIN <span class="gradient-text">DASHBOARD</span></h2></div><button class="icon-btn" id="adminClose">×</button></div>
+    <div class="admin-stats"><div><small>REGISTERED PLAYERS</small><strong id="statUsers">—</strong></div><div><small>GAMES IN LIBRARY</small><strong id="statGames">—</strong></div></div>
+    <h3>ADD A GAME</h3>
+    <form id="addGameForm" class="admin-form">
+      <label>GAME TITLE<input name="title" required minlength="2" maxlength="90"></label>
+      <label>CATEGORY<input name="category" required minlength="2" maxlength="50"></label>
+      <label class="wide">DESCRIPTION<textarea name="description" required minlength="5" maxlength="500" rows="2"></textarea></label>
+      <label class="wide">COVER IMAGE URL (HTTPS)<input name="image_url" type="url" required placeholder="https://..."></label>
+      <label class="wide">OFFICIAL GAME / DOWNLOAD PAGE (HTTPS)<input name="download_url" type="url" placeholder="https://..."></label>
+      <label class="check-label"><input name="featured" type="checkbox"> Feature this game</label>
+      <p class="form-message wide" id="adminMessage" role="status"></p>
+      <button class="btn btn-primary wide" type="submit">Add to library +</button>
+    </form>
+    <h3>MANAGE LIBRARY</h3><div id="adminGameList" class="admin-game-list"></div>
+  </div>
+  <div class="toast hidden" id="toast" role="status"></div>
+</body>
+</html>
